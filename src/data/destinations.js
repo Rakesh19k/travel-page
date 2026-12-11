@@ -211,6 +211,32 @@ export const destinations = [
     roadCondition: 'Good. NH87 smooth. Dhanushkodi stretch rough. Bridge is one-way at times—follow signs.',
     mustPack: 'Temple-appropriate attire, sunscreen, hat, water, camera for sunrise at Dhanushkodi.',
   },
+  {
+    id: 9,
+    name: 'Pondicherry',
+    description: 'French Quarter streets, a seafront promenade, and a calm coastal ride from Bengaluru.',
+    distance: 330,
+    travelTime: '6-7 hours',
+    bestSeason: 'Oct - Mar',
+    difficulty: 'Easy',
+    sliderImages: [
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80',
+      'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80',
+      'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&q=80',
+      'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1200&q=80',
+    ],
+    bestPlaces: [
+      { name: 'Promenade Beach', description: 'The Rock Beach seafront. Walk the boulevard at sunrise, with the French town on one side and the Bay of Bengal on the other.', highlights: 'Beach, Sunrise, Walk' },
+      { name: 'White Town', description: 'French Quarter of mustard villas, bougainvillea lanes, and cafes. Best explored on foot after you park the bike.', highlights: 'French Quarter, Cafes, Architecture' },
+      { name: 'Sri Aurobindo Ashram', description: 'Quiet ashram in the heart of town. Silence is observed inside. A short stop between the ride and the beach.', highlights: 'Ashram, Quiet, Heritage' },
+      { name: 'Auroville', description: 'About 10 km north. Matrimandir viewpoint and the visitor centre. Carry ID; the inner chamber needs a booking.', highlights: 'Matrimandir, Township' },
+      { name: 'Paradise Beach', description: 'Boat ride across the Chunnambar backwaters to a sandy spit. Leave the bike at the boat jetty.', highlights: 'Boat, Beach, Backwaters' },
+    ],
+    ridingTips: 'NH32 via Krishnagiri and Tindivanam is the straightforward Bengaluru route. White Town lanes are narrow and one-way—park outside and walk. Sea breeze picks up in the evening; a light jacket helps on the return.',
+    suggestedStay: '2–3 days. Promenade and White Town on Day 1. Auroville on Day 2. Paradise Beach and a slow cafe morning on Day 3 before the ride back.',
+    roadCondition: 'Very good. NH32 is mostly four-lane. Town roads inside the French Quarter are tight. Coastal stretch past the promenade is smooth.',
+    mustPack: 'Light cotton, sunscreen, sunglasses, a rain shell for a coastal shower, and modest clothes if you step into the ashram.',
+  },
 ]
 
 
@@ -248,13 +274,15 @@ export const bikeIamges = [
 
 export const upcomingDestinations = {
     from: 'Bengaluru',
-    to: 'Munnar, Kerala',
-    startPoint: "FF21-PODS",
-    description: 'Tea-estate ghats, waterfalls, and cool hill air. We roll out from Bangalore on 1 October with a small pack of rider friends. Hunter 350s welcome — every mile is the story.',
-    distance: 460,
-    travelTime: '8-9 hours',
-    tripDay: 1,
-    tripMonth: 10,
+    to: 'Pondicherry, Tamil Nadu',
+    startPoint: "Jayanagar, Bengaluru",
+    description: 'The historic Pondicherry is a charming blend of French colonial architecture and Indian culture. Our journey begins in Bengaluru and heads south to the coast. We ride out from Jayanagar and finish in Pondicherry, with time for the French Quarter, the promenade, and the beach.',
+    distance: 330,
+    travelTime: '6-7 hours',
+    tripDay: 31,
+    tripMonth: 12,
     tripYear: 2026,
-    tripDayEnd: 4
+    tripDayEnd: 3,
+    tripEndMonth: 1,
+    tripEndYear: 2027,
   }

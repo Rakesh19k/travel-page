@@ -3,60 +3,41 @@ import { useTheme } from '../context/ThemeContext'
 import { bikeIamges, upcomingDestinations } from '../data/destinations'
 import moment from 'moment'
 
+function startOfDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate())
+}
+
+function getTripDates(trip) {
+  const start = new Date(trip.tripYear, trip.tripMonth - 1, trip.tripDay)
+  const end = new Date(trip.tripEndYear, trip.tripEndMonth - 1, trip.tripDayEnd)
+  return { start, end }
+}
+
+function getTripStatus(trip, now) {
+  const today = startOfDay(now)
+  const { start, end } = getTripDates(trip)
+  if (today >= end) return 'ended'
+  if (today >= start) return 'started'
+  return 'upcoming'
+}
+
 export default function Hero() {
   const { theme } = useTheme()
-  
-
-  // Utility to check if the trip has started (today or after the start date)
-  function isTripStartedFn(day, month, year) {
-    const today = new Date()
-    const tripDate = new Date(year, month - 1, day)
-    return today >= tripDate
-  }
-
-  // Utility to check if the trip has ended (after trip end date)
-  function isTripCompletedFn(dayEnd, month, year) {
-    const today = new Date()
-    const tripEndDate = new Date(year, month - 1, dayEnd)
-    // If today is after trip end date (one day after tripDayEnd)
-    return today > tripEndDate
-  }
-
-  const [isTripStarted, setIsTripStarted] = useState(isTripStartedFn(
-    upcomingDestinations.tripDay,
-    upcomingDestinations.tripMonth,
-    upcomingDestinations.tripYear,
-  ))
-  const [isTripCompleted, setIsTripCompleted] = useState(isTripCompletedFn(
-    upcomingDestinations.tripDayEnd,
-    upcomingDestinations.tripMonth,
-    upcomingDestinations.tripYear,
-  ))
+  const [now, setNow] = useState(() => new Date())
+  const tripStatus = getTripStatus(upcomingDestinations, now)
+  const tripStartLabel = moment(getTripDates(upcomingDestinations).start).format('D MMM YYYY')
+  const tripEndLabel = moment(getTripDates(upcomingDestinations).end).format('D MMM YYYY')
 
   useEffect(() => {
-    if (!isTripStarted ) {
-      const now = new Date()
-      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
-      const msToMidnight = nextMidnight - now
-      const timer = setTimeout(() => {
-        if (!isTripStarted && isTripStartedFn(
-          upcomingDestinations.tripDay,
-          upcomingDestinations.tripMonth,
-          upcomingDestinations.tripYear,
-        )) {
-          setIsTripStarted(true)
-        }
-        if (!isTripCompleted && isTripCompletedFn(
-          upcomingDestinations.tripDayEnd,
-          upcomingDestinations.tripMonth,
-          upcomingDestinations.tripYear,
-        )) {
-          setIsTripCompleted(true)
-        }
-      }, msToMidnight + 100)
-      return () => clearTimeout(timer)
-    }
-  }, [isTripStarted, isTripCompleted])
+    const { start, end } = getTripDates(upcomingDestinations)
+    const today = startOfDay(now)
+    const nextBoundary = today < start ? start : today < end ? end : null
+    if (!nextBoundary) return
+
+    const msUntilBoundary = nextBoundary.getTime() - Date.now()
+    const timer = setTimeout(() => setNow(new Date()), Math.max(msUntilBoundary, 0) + 100)
+    return () => clearTimeout(timer)
+  }, [now])
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
@@ -106,7 +87,7 @@ export default function Hero() {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 lg:py-26">
         {/* Upcoming trip — sits above the hero headline */}
-        {isTripCompleted ? 
+        {tripStatus === 'ended' ? 
           <div className="mb-8 sm:mb-10 lg:mb-12">
             <div
               className="block rounded-2xl border overflow-hidden transition-all duration-300 bg-[var(--bg-primary)]"
@@ -129,10 +110,10 @@ export default function Hero() {
                   className="font-display text-2xl sm:text-3xl md:text-4xl tracking-wide mb-2"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  The group ride to Munnar is now completed.
+                  The group ride to {upcomingDestinations.to} has ended.
                 </h2>
                 <p className="text-sm sm:text-base max-w-2xl mx-auto mb-3" style={{ color: 'var(--text-secondary)' }}>
-                  Thanks for showing interest! The next trip will be posted soon—stay connected for updates and upcoming rides.
+                  {tripStartLabel} – {tripEndLabel}. Thanks for riding along. The next trip will be posted soon.
                 </p>
                 <div className="flex flex-col items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
                   <span>Follow us for announcements on the next adventure.</span>
@@ -140,7 +121,7 @@ export default function Hero() {
               </div>
             </div>
           </div>
-        : isTripStarted ? 
+        : tripStatus === 'started' ? 
           <div className="mb-8 sm:mb-10 lg:mb-12">
           <div
             className="block rounded-2xl border overflow-hidden transition-all duration-300 bg-[var(--bg-primary)]"
@@ -163,10 +144,10 @@ export default function Hero() {
                 className="font-display text-2xl sm:text-3xl md:text-4xl tracking-wide mb-2"
                 style={{ color: 'var(--text-primary)' }}
               >
-                The group ride to Munnar is now underway.
+                The group ride to {upcomingDestinations.to} is underway.
               </h2>
               <p className="text-sm sm:text-base max-w-2xl mx-auto mb-3" style={{ color: 'var(--text-secondary)' }}>
-                Thanks for showing interest! The next trip will be posted soon—stay connected for updates and upcoming rides.
+                On the road from {tripStartLabel} until {tripEndLabel}. {upcomingDestinations.from} → {upcomingDestinations.to}.
               </p>
               <div className="flex flex-col items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
                 <span>Follow us for announcements on the next adventure.</span>
@@ -192,7 +173,8 @@ export default function Hero() {
                 >
                   <span className="text-xs uppercase tracking-[0.2em] font-semibold opacity-90">Starts</span>
                   <span className="font-display text-4xl md:text-5xl leading-none tracking-wide">{upcomingDestinations.tripDay}</span>
-                  <span className="text-sm font-semibold uppercase tracking-widest">{moment().month(upcomingDestinations.tripMonth-1).format('MMM')} {upcomingDestinations.tripYear}</span>
+                  <span className="text-sm font-semibold uppercase tracking-widest">{moment(getTripDates(upcomingDestinations).start).format('MMM YYYY')}</span>
+                  <span className="text-[11px] font-medium uppercase tracking-wider opacity-90">Ends {tripEndLabel}</span>
                 </div>
 
                 {/* Trip copy */}
@@ -232,7 +214,7 @@ export default function Hero() {
 
                 <div className="hidden md:flex items-center px-6" style={{ color: 'var(--accent)' }}>
                   <span className="text-sm font-semibold whitespace-nowrap group-hover:translate-x-1 transition-transform">
-                    View Munnar →
+                    View trip →
                   </span>
                 </div>
               </div>
