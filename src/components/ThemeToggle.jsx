@@ -6,7 +6,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="relative p-2 rounded-xl bg-[var(--card-bg)] border border-[var(--border-color)] hover:border-[var(--accent)]/50 transition-all duration-500 group overflow-hidden"
+      className="relative p-1.5 rounded-full bg-white/10 border border-white/25 hover:border-[var(--accent)]/50 transition-all duration-500 group overflow-hidden"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     >
       <span className="relative z-10 flex items-center justify-center w-8 h-8">

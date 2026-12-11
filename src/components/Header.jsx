@@ -21,30 +21,31 @@ export default function Header({ showBackButton = false, onBackClick }) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const [isMobileView, setIsMobileView] = useState(false)
-  useEffect(() => {
-    const check = () => setIsMobileView(window.innerWidth < 768)
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
-
-  const showSolidHeader = isScrolled || isMobileView
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-      style={{
-        backgroundColor: showSolidHeader ? 'color-mix(in srgb, var(--bg-primary) 92%, transparent)' : 'transparent',
-        backdropFilter: showSolidHeader ? 'blur(12px)' : 'none',
-        boxShadow: showSolidHeader ? '0 2px 20px rgba(0,0,0,0.08)' : 'none',
-      }}
-    >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="#home" className="flex items-center gap-2 group">
+    <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
+      <div className="mx-auto w-full max-w-5xl pointer-events-auto">
+        <nav
+          className="relative flex items-center justify-between h-14 md:h-[4.25rem] pl-3 pr-2 md:pl-5 md:pr-3 rounded-full border overflow-hidden transition-all duration-500"
+          style={{
+            background: isScrolled
+              ? 'linear-gradient(180deg, color-mix(in srgb, white 22%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 42%, transparent) 100%)'
+              : 'linear-gradient(180deg, color-mix(in srgb, white 16%, transparent) 0%, color-mix(in srgb, var(--bg-primary) 28%, transparent) 100%)',
+            backdropFilter: 'blur(22px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(22px) saturate(180%)',
+            borderColor: 'color-mix(in srgb, white 32%, transparent)',
+            boxShadow: isScrolled
+              ? 'inset 0 1px 0 color-mix(in srgb, white 55%, transparent), inset 0 -1px 0 color-mix(in srgb, white 8%, transparent), 0 16px 40px rgba(0,0,0,0.22)'
+              : 'inset 0 1px 0 color-mix(in srgb, white 50%, transparent), inset 0 -1px 0 color-mix(in srgb, white 8%, transparent), 0 10px 28px rgba(0,0,0,0.14)',
+          }}
+        >
+          <span
+            className="pointer-events-none absolute inset-x-8 top-0 h-px"
+            style={{ background: 'linear-gradient(90deg, transparent, color-mix(in srgb, white 70%, transparent), transparent)' }}
+          />
+
+          <a href="#home" className="relative z-10  flex items-center gap-2 group shrink-0">
             <svg
-              className="w-10 h-10 text-[var(--accent)] group-hover:text-[var(--accent-light)] transition-colors duration-300"
+              className="w-8 h-8 md:w-9 md:h-9 mb-4 text-[var(--accent)] group-hover:text-[var(--accent-light)] transition-colors duration-300"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -58,17 +59,16 @@ export default function Header({ showBackButton = false, onBackClick }) {
               <path d="M9 17.5l2-4h4l1.5 4" />
               <path d="M5.5 17.5l1.5-4h4" />
             </svg>
-            <span className="font-display text-2xl tracking-wider text-[var(--text-primary)]">
+            <span className="font-display text-xl md:text-2xl tracking-wider text-[var(--text-primary)]">
               Hunter<span className="text-[var(--accent)]">350</span>
             </span>
           </a>
 
-          {/* Desktop Navigation + Theme Toggle */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-1">
             {showBackButton && onBackClick && (
               <button
                 onClick={onBackClick}
-                className="flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-300"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-white/10 transition-colors duration-300"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -80,24 +80,22 @@ export default function Header({ showBackButton = false, onBackClick }) {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors duration-300 relative group"
+                className="px-3 py-1.5 rounded-full text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-white/10 transition-colors duration-300"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--accent)] group-hover:w-full transition-all duration-300" />
               </a>
             ))}
             <ThemeToggle />
           </div>
 
-          {/* Mobile: Theme toggle + menu button */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-1">
             {showBackButton && onBackClick && (
               <button
                 onClick={onBackClick}
-                className="p-2 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                className="p-2 rounded-full text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
                 aria-label="Go back"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
               </button>
@@ -105,10 +103,10 @@ export default function Header({ showBackButton = false, onBackClick }) {
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              className="p-2 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               aria-label="Toggle menu"
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {isMobileMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -117,11 +115,19 @@ export default function Header({ showBackButton = false, onBackClick }) {
               </svg>
             </button>
           </div>
-        </div>
+        </nav>
 
-        {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-4 border-t border-[var(--border-color)] animate-in fade-in slide-in-from-top-2 duration-300">
+          <div
+            className="md:hidden mt-2 px-5 py-4 space-y-3 rounded-3xl border"
+            style={{
+              background: 'color-mix(in srgb, var(--bg-primary) 55%, transparent)',
+              backdropFilter: 'blur(22px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(22px) saturate(180%)',
+              borderColor: 'color-mix(in srgb, white 28%, transparent)',
+              boxShadow: 'inset 0 1px 0 color-mix(in srgb, white 40%, transparent), 0 12px 30px rgba(0,0,0,0.18)',
+            }}
+          >
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -134,7 +140,7 @@ export default function Header({ showBackButton = false, onBackClick }) {
             ))}
           </div>
         )}
-      </nav>
+      </div>
     </header>
   )
 }
